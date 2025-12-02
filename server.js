@@ -3,17 +3,19 @@ const morgan = require('morgan');
 
 const app = express();
 
+// Use Morgan middleware with the 'dev' option for concise output
+app.use(morgan('dev'));
 
 // Exercise 1
 //Route defined
-app.get('/:greetings/:Autumn', (req, res) => {
-    res.send(`Wah Gwaan, ${req.params.name}!`)
+app.get('/greetings/:Autumn', (req, res) => {
+    res.send(`Wah Gwaan, ${req.params.Autumn}!`)
 });
 //
 
 //Exercise 2
 app.get('/roll/:number', (req, res) => {
-  const valid = inTeger(req.params.number);
+  const valid = Number(req.params.number);
 
   if (isNaN(valid)) {
     res.send('You must specify a number.');
@@ -22,8 +24,6 @@ app.get('/roll/:number', (req, res) => {
     res.send(`You rolled a ${roll}.`);
   }
 });
-//
-
 
 // Exercise 3
   const collectibles = [
@@ -32,8 +32,8 @@ app.get('/roll/:number', (req, res) => {
     { name: 'vintage 1970s yogurt SOLD AS-IS', price: 0.99 }
   ];
 
-app.get('collectibles/:idx', (req, res) => {
-    const idx = figure(req.params.idx);
+app.get('/collectibles/:idx', (req, res) => {
+    const idx = Number(req.params.idx);
 
     if (isNaN(idx) || idx < 0 || idx >= collectibles.length) {
       res.send('This item is not yet in stock. Check back soon!');
@@ -45,13 +45,10 @@ app.get('collectibles/:idx', (req, res) => {
  }
 });
 
-// Use Morgan middleware with the 'dev' option for concise output
-app.use(morgan('dev'));
-
 // Rest of your Express app code
 // Exercise 4
 
-app. get('/shoes', (req, res) => {
+app.get('/shoes', (req, res) => {
   const minPrice = req.query['min-price'];
   const maxPrice = req.query['max-price'];
   const type = req.query.type;
@@ -71,7 +68,7 @@ if (minPrice) {
     siftedShoes = siftedShoes.filter(shoes => shoes.price >= parseFloat(minPrice));
 }
 if (maxPrice) {
-        siftedShoes = siftedShoes.filter(shoes => shoes.price >= parseFloat(maxPrice));
+        siftedShoes = siftedShoes.filter(shoes => shoes.price <= parseFloat(maxPrice));
 }
 if (type) {
         siftedShoes = siftedShoes.filter(shoes => shoes.type === type);
